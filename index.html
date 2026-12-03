@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Day in Your Honor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --black: #101012;
+  --beige: #d7c8ae;
+  --red: #740e20;
+  --gold: #a89578;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--beige);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+}
+
+.screen {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 22px;
+  position: relative;
+}
+
+h1, h2 {
+  font-family: 'IM Fell English', serif;
+  font-weight: 400;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.ornament {
+  color: var(--red);
+  font-size: 30px;
+  letter-spacing: 12px;
+  margin-bottom: 30px;
+}
+
+/* FIRST PAGE */
+
+#entrance {
+  background: radial-gradient(
+    ellipse at center,
+    #302328, #171518 48%, #0c0c0e
+  );
+}
+
+.frame {
+  width: min(100%, 650px);
+  padding: 65px 25px;
+  border: 1px solid #75644f;
+  outline: 1px solid #75644f;
+  outline-offset: 7px;
+}
+
+#entrance h1 {
+  font-size: clamp(42px, 9vw, 75px);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.subtitle {
+  font-size: 19px;
+  color: #b6a99a;
+  font-style: italic;
+}
+
+button {
+  background: transparent;
+  color: var(--beige);
+  border: 1px solid var(--gold);
+  padding: 14px 30px;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .3s;
+  margin-top: 40px;
+}
+
+button:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+/* SECOND PAGE */
+
+#birthday {
+  display: none;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #38232a, #171518 65%, #0c0c0e
+  );
+  flex-direction: column;
+  gap: 25px;
+}
+
+#birthday h2 {
+  font-size: clamp(55px, 12vw, 100px);
+  line-height: 1;
+}
+
+.divider {
+  color: var(--red);
+  font-size: 25px;
+  letter-spacing: 10px;
+  margin: 15px 0;
+}
+
+.birthday-sub {
+  font-size: 22px;
+  font-style: italic;
+  color: #b9aa9b;
+}
+
+/* LETTER PAGE */
+
+#letter {
+  background: radial-gradient(
+    ellipse at center,
+    #292126, #171618 70%
+  );
+  flex-direction: column;
+  padding: 90px 22px;
+  gap: 25px;
+}
+
+.letter-intro,
+.open-hint {
+  font-family: 'IM Fell English', serif;
+  font-size: 27px;
+  color: var(--beige);
+  font-style: italic;
+  letter-spacing: 0;
+  max-height: 60px;
+  overflow: hidden;
+  transition:
+    opacity 1s ease,
+    transform 1s ease,
+    max-height 1s ease;
+}
+
+.letter-intro.fade-out,
+.open-hint.fade-out {
+  opacity: 0;
+  transform: translateY(-15px);
+  max-height: 0;
+  pointer-events: none;
+}
+
+/* ENVELOPE */
+
+.envelope-scene {
+  width: min(100%, 340px);
+  height: 220px;
+  position: relative;
+  perspective: 1200px;
+  margin: 15px auto 30px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s ease,
+    height 1.8s ease,
+    margin 1.8s ease;
+}
+
+.envelope-scene:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 10px;
+}
+
+.envelope-scene.opened {
+  pointer-events: none;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(-35px) scale(.94);
+  height: 0;
+  margin: 0 auto;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    #d8c9ae, #b5a488 65%, #c9b99c
+  );
+  border-radius: 3px;
+
+  box-shadow:
+    0 15px 45px #0009,
+    inset 0 1px 5px #f4e8d4;
+}
+
+/* INNER ENVELOPE FOLDS */
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      transparent 49.5%,
+      #9e8d72 50%,
+      transparent 50.8%
+    ),
+    linear-gradient(
+      225deg,
+      transparent 49.5%,
+      #b2a184 50%,
+      transparent 50.8%
+    );
+
+  z-index: 2;
+  opacity: 0;
+  transition: opacity .7s ease 3.2s;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    145deg,
+    #c3b294, #a7977e
+  );
+
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+
+  z-index: 3;
+  opacity: 0;
+  transition: opacity .7s ease 3.2s;
+}
+
+.envelope.open::before,
+.envelope.open::after {
+  opacity: 1;
+}
+
+/* ENVELOPE FLAP */
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+
+  background: linear-gradient(
+    160deg,
+    #e0d1b6, #c6b493
+  );
+
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+  transform-origin: top center;
+  transform: rotateX(0deg);
+
+  transition:
+    transform 3.2s cubic-bezier(.45,0,.2,1);
+
+  z-index: 4;
+  backface-visibility: visible;
+}
+
+/* TRANSPARENT DRAGON WAX SEAL */
+
+.seal {
+  position: absolute;
+  z-index: 6;
+  width: 112px;
+  height: 112px;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    opacity 2s ease,
+    transform 2s cubic-bezier(.2,.8,.2,1),
+    filter 2s ease;
+}
+
+.seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+
+  filter:
+    drop-shadow(0 5px 5px #3c10104d)
+    drop-shadow(0 1px 2px #0006);
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* SEAL BREAKS AWAY */
+
+.envelope.seal-broken .seal {
+  opacity: 0;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1.45)
+    rotate(-12deg);
+
+  filter: blur(2px);
+}
+
+/* FLAP OPENS */
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* LETTER PAPER */
+
+.paper {
+  width: min(100%, 570px);
+  background: #d5c7ae;
+  color: #292322;
+  padding: clamp(30px, 8vw, 65px);
+  position: relative;
+
+  box-shadow: 0 15px 60px #0008;
+
+  opacity: 0;
+  transform: translateY(45px) scale(.97);
+
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s cubic-bezier(.2,.7,.2,1);
+
+  pointer-events: none;
+
+  /* NEW: LEFT-ALIGNED LETTER */
+
+  text-align: left;
+}
+
+.paper.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #9c8870;
+  pointer-events: none;
+}
+
+/* LETTER HEADING */
+
+.paper h2 {
+  font-size: 36px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+/* LETTER BODY */
+
+.paper p {
+  font-size: 21px;
+  line-height: 1.85;
+  margin-bottom: 23px;
+  text-align: left;
+}
+
+/* SIGNATURE */
+
+.paper .signature {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 25px;
+  color: #740e20;
+  text-align: right;
+  margin-top: 35px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #766d67;
+  font-size: 14px;
+  letter-spacing: 2px;
+  background: #101012;
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  z-index: 20;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(800deg);
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+  .frame {
+    padding: 55px 20px;
+  }
+
+  .paper {
+    padding: 38px 28px;
+  }
+
+  .paper p {
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .paper h2 {
+    font-size: 32px;
+  }
+
+  .paper .signature {
+    font-size: 23px;
+  }
+
+  button {
+    padding: 13px 22px;
+  }
+
+  .envelope-scene {
+    width: min(100%, 300px);
+    height: 195px;
+  }
+
+  .flap {
+    height: 98px;
+  }
+
+  .seal {
+    width: 100px;
+    height: 100px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<section class="screen" id="entrance">
+
+  <div class="frame">
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <p class="eyebrow">
+      A little something for you
+    </p>
+
+    <h1>A Day in Your Honor</h1>
+
+    <p class="subtitle">
+      For my dearest prince
+    </p>
+
+    <button onclick="revealBirthday()">
+      Enter the celebration
+    </button>
+
+    <div style="
+      margin-top:35px;
+      color:#a89578;
+      font-size:17px;
+      letter-spacing:3px;
+    ">
+      ── ⋅𓆩⚔𓆪⋅ ──
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SECOND PAGE -->
+
+<section class="screen" id="birthday">
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <h2>Happy Birthday</h2>
+
+  <p class="birthday-sub">
+    You lighten up my world.
+  </p>
+
+  <button onclick="showLetter()">
+    A letter for you
+  </button>
+
+</section>
+
+
+<!-- LETTER PAGE -->
+
+<section class="screen" id="letter">
+
+  <p class="letter-intro" id="letterIntro">
+    A message awaits...
+  </p>
+
+  <!-- ENVELOPE -->
+
+  <div
+    class="envelope-scene"
+    id="envelopeScene"
+    role="button"
+    tabindex="0"
+    aria-label="Click to open your letter"
+    onclick="openLetter()"
+    onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLetter(); }"
+  >
+
+    <div class="envelope">
+
+      <div class="flap"></div>
+
+      <div class="seal">
+        <img
+          src="wax-seal.png"
+          alt="An ornate crimson three-headed dragon wax seal"
+          draggable="false"
+        >
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="open-hint" id="openHint">
+    A letter from your hedge knight
+  </p>
+
+
+  <!-- YOUR PERSONAL LETTER -->
+
+  <div class="paper" id="paper">
+
+    <h2>To my dearest,</h2>
+
+    <p>
+      If I could give you something today, I'd give you
+      a little piece of every gentle thing this world
+      has to offer– the warmth of sunlight on your face
+      after falling asleep together, the sigh of comfort
+      after crashing on the couch at the end of a long
+      day, the kind of comfort and happiness that you
+      deserve.
+    </p>
+
+    <p>
+      I hope you're aware of how much you mean to me.
+      I carry you in my heart like a favorite melody,
+      playing through everything I do.
+    </p>
+
+    <p>
+      I hope you stay, keep growing, keep laughing and
+      keep being the same perfect way you are that
+      you've always been.
+    </p>
+
+    <p>
+      You're so inspiring, you're the one I pray for
+      and one day soon, I'm gonna hold your hand and
+      hug you tightly as we laugh.
+    </p>
+
+    <p>
+      Keep being who you really are meant to be and
+      may life be gentle enough to let you do all of it
+      peacefully and hopefully, I'll be by your side
+      during all of it
+    </p>
+
+    <p>
+      Happy birthday my sweetheart, may all your wishes
+      come true ♡
+    </p>
+
+    <div class="signature">
+      - Luca
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer>
+  MADE WITH A LITTLE AFFECTION · ✦
+</footer>
+
+
+<script>
+
+/* BIRTHDAY REVEAL */
+
+function revealBirthday() {
+
+  document.getElementById('entrance').style.display = 'none';
+
+  document.getElementById('birthday').style.display = 'flex';
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'instant'
+  });
+
+  const colors = [
+    '#740e20',
+    '#171719',
+    '#a52a3e',
+    '#d7c8ae'
+  ];
+
+  for (let i = 0; i < 100; i++) {
+
+    const piece = document.createElement('div');
+
+    piece.className = 'confetti';
+
+    piece.style.left =
+      Math.random() * 100 + 'vw';
+
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.width =
+      (Math.random() * 7 + 4) + 'px';
+
+    piece.style.height =
+      (Math.random() * 12 + 5) + 'px';
+
+    piece.style.animationDuration =
+      (Math.random() * 3 + 3) + 's';
+
+    piece.style.animationDelay =
+      Math.random() * 2 + 's';
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 7000);
+
+  }
+
+}
+
+
+/* GO TO LETTER */
+
+function showLetter() {
+
+  document.getElementById('letter').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+
+}
+
+
+/* MANUAL ENVELOPE OPENING */
+
+let letterOpened = false;
+
+function openLetter() {
+
+  if (letterOpened) return;
+
+  letterOpened = true;
+
+  const envelopeScene =
+    document.getElementById('envelopeScene');
+
+  const envelope =
+    envelopeScene.querySelector('.envelope');
+
+  const paper =
+    document.getElementById('paper');
+
+  const intro =
+    document.getElementById('letterIntro');
+
+  const hint =
+    document.getElementById('openHint');
+
+
+  // INTRODUCTORY TEXT DISAPPEARS
+
+  intro.classList.add('fade-out');
+  hint.classList.add('fade-out');
+
+
+  // STEP 1: LET HIM APPRECIATE THE SEAL
+
+  setTimeout(() => {
+
+    envelope.classList.add('seal-broken');
+
+  }, 1400);
+
+
+  // STEP 2: THE FLAP SLOWLY OPENS
+
+  setTimeout(() => {
+
+    envelope.classList.add('open');
+
+  }, 3300);
+
+
+  // STEP 3: ENVELOPE DISAPPEARS
+
+  setTimeout(() => {
+
+    envelopeScene.classList.add('opened');
+
+  }, 7000);
+
+
+  // STEP 4: LETTER EMERGES
+
+  setTimeout(() => {
+
+    paper.classList.add('revealed');
+
+  }, 7500);
+
+
+  // STEP 5: SCROLL TO LETTER
+
+  setTimeout(() => {
+
+    paper.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+  }, 9000);
+
+}
+
+</script>
+
+</body>
+</html>
